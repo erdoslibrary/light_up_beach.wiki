@@ -7,6 +7,7 @@
 
 ### 뺄셈
 - $\vec{C} = A - B$ (점 B에서 점 A를 향하는 방향 벡터)
+- 뺼셈 연산에는 이 두 점의 방향이 중요하다.
 <img width="573" height="170" alt="image" src="https://github.com/user-attachments/assets/54664691-bdb3-4cbb-ab79-0c8c4444636b" />
 
 ## 1.2 스칼라곱, 나눗셈, 성분별 곱
