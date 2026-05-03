@@ -1,6 +1,21 @@
+# 1. 벡터의 기본 연산
+## 1.1 덧셈과 뺼셈(vplus, vminus)
 
+### 덧셈
+- $\vec{C} = \vec{A} + \vec{B}$ (벡터의 합성)
+<img width="573" height="155" alt="image" src="https://github.com/user-attachments/assets/fbc889f8-8ee5-4a8b-96af-e31ac79dd325" />
 
+### 뺄셈
+- $\vec{C} = A - B$ (점 B에서 점 A를 향하는 방향 벡터)
+<img width="573" height="170" alt="image" src="https://github.com/user-attachments/assets/54664691-bdb3-4cbb-ab79-0c8c4444636b" />
 
+## 1.2 스칼라곱, 나눗셈, 성분별 곱
+### 스칼라곱
+
+### 성분별 곱(vmult), vmin
+#### 색상 연산의 기하학적/물리적 이해
+
+### 나눗셈
 # 번외 (vdivide)
 ```c
 t_vec3	vdivide(t_vec3 vec, double t)
@@ -44,3 +59,6 @@ t_vec3	vdivide(t_vec3 vec, double t)
 #### 요약: 함수 내 0으로 나누기(Division by Zero) 예외 처리
 C언어에서 int형은 0으로 나누면 프로그램이 비정상 종료(Crash)되지만, double이나 float 같은 부동소수점 자료형은 IEEE 754 표준에 따라 크래시가 발생하지 않고 Infinity(무한대) 또는 NaN(Not a Number)이라는 특수 값을 반환합니다.
 
+
+---
+참고자료: http://kocw.xcache.kinxcdn.com/KOCW/document/2018/honam/yoonkeunyoung141/1.pdf
