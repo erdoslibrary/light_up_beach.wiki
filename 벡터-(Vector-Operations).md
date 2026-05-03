@@ -24,7 +24,7 @@ t_vec3	vdivide(t_vec3 vec, double t)
 	// {
 	// 	printf("Error\n: devider is 0");
 	// 	exit(EXIT_FAILURE);
-	// } 이 부분에 대해 이론 정리
+	// } 
 	vec.x *= 1 / t;
 	vec.y *= 1 / t;
 	vec.z *= 1 / t;
