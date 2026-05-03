@@ -1,5 +1,5 @@
 # 1. 벡터의 기본 연산
-## 1.1 덧셈과 뺼셈(vplus, vminus)
+## 1.1 덧셈과 뺄셈(vplus, vminus)
 
 ### 덧셈
 - $\vec{C} = \vec{A} + \vec{B}$ (벡터의 합성)
