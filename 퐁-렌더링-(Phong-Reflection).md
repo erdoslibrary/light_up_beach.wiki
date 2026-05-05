@@ -64,3 +64,4 @@ $$I_{specular} = k_s \cdot I_L \cdot (\hat{N} \cdot \hat{H})^n$$
 
 #### 4. 2010~현대
 현대 그래픽스는 모든 재질을 하나의 물리 기반 프레임워크인 PBR(Physically Based Rendering)로 통합했습니다.
+- 여전히 광원에서 카메라에서 출발하는 방식(backward ray tracing)을 비중 크게. 하지만 이전과 달라진 점은 빛의 산란(빛이 수천 개의 방향으로 무작위로 튕겨 나가는 경로)를 GPU 병렬 연산으로 시뮬레이션.
