@@ -32,7 +32,7 @@ $$\hat{H} = \frac{\hat{L} + \hat{V}}{|\hat{L} + \hat{V}|}$$
 $$I_{specular} = k_s \cdot I_L \cdot (\hat{N} \cdot \hat{H})^n$$
 
 
-# phong 조명과 blinn-phong 의 차이
+## phong 조명과 blinn-phong 의 차이
 
 <html><head></head><body>
 
@@ -46,3 +46,21 @@ $$I_{specular} = k_s \cdot I_L \cdot (\hat{N} \cdot \hat{H})^n$$
 광택 조절 | 설정한 $n$ 값에 충실함 | 동일한 $n$에서 더 넓어 보이므로 보통 2~4배 높게 설정
 
 </body></html>
+
+## (번외) Specular Reflection의 역사
+#### 1. 1970년대 중반
+- Bui Tuong Phong (1975): 퐁(Phong) 교수는 하이라이트가 '반사 벡터'와 '시선 벡터'가 일치할 때 가장 강하다는 점에 착안했습니다. 이것이 최초의 Phong Reflection Model입니다.
+- 의의와 한계: 기하학적 벡터 연산만으로 매끄러운 플라스틱 같은 질감을 만들어냈습니다. 하지만 거친 표면이나 금속의 복잡한 반사 특성을 표현하기엔 한계가 있었습니다.
+
+#### 2. 1970년대 후반
+- James Blinn (1977): 퐁 조명 발표 2년 후, 짐 블린(Jim Blinn)은 반사 벡터를 매번 계산하는 대신, 하프웨이 벡터($H$)를 사용하는 Blinn-Phong Model을 제안했습니다.
+- 이 퐁 조명이 너무나도 강력하고 효율적이었기 때문에 이후 수십 년간 OpenGL과 DirectX 같은 표준 API의 기본 조명 모델(Fixed Function Pipeline)로 자리 잡았습니다.
+
+#### 3. 1980~1990년대
+단순하게 매끄러운 표면이 아니라 실제 사물의 미세한 구조에 집중.
+- Cook-Torrance Model (1982): 로버트 쿡(Robert Cook)과 케네스 토런스(Kenneth Torrance)는 **미세면 이론(Microfacet Theory)**을 도입했습니다. 물체 표면이 사실은 수많은 미세한 거울들로 이루어져 있다고 가정했습니다. 
+- 프레넬 효과(Fresnel Effect): 보는 각도에 따라 반사율이 달라지는 현상(예: 정면에서 보는 물과 비스듬히 보는 물의 반사 차이).
+- 기하학적 차폐(Geometric Shadowing): 미세한 굴곡 사이에서 빛이 가려지는 현상.
+
+#### 4. 2010~현대
+현대 그래픽스는 모든 재질을 하나의 물리 기반 프레임워크인 **PBR(Physically Based Rendering)**로 통합했습니다.
