@@ -1,5 +1,6 @@
 
-# Specular Reflection: Phong vs. Blinn-Phong
+# Specular Reflection
+Phong vs. Blinn-Phong
 
 컴퓨터 그래픽스에서 물체의 질감을 결정짓는 핵심 요소 중 하나는 하이라이트(Specular)를 어떻게 표현하느냐에 있습니다. 본 프로젝트에서는 전통적인 Phong Reflection Model 대신 이를 개선한 Blinn-Phong Model을 채택하였습니다. 그 이유와 수학적 배경은 다음과 같습니다.
 
