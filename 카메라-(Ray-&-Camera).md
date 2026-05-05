@@ -30,3 +30,37 @@ left_bottom이라는 기준점(원점, orig)
 
 2. 수치적 안정성(이 부분은 좀 더 파야 할 것 같아요. 지금은 이해가 조금 덜 됩니다.)
 - 부동 소수점 오차의 누적 방지
+
+# (번외) 안티 에일리어싱(Anti-Aliasing)
+단순하게 정수 좌표로만 광선을 쏘면 이미지는 계단 현상(Jaggies)이 발생한다. 하지만, 픽셀 하나를 여러 번 샘플링해서 평균을 내면 더 그럴듯한 결과를 얻을 수 있다.
+디지털 이미지는 격자 형태의 픽셀로 구성. 
+- 경계선을 부드럽게 하기 위해 작업
+
+```c
+// random_double()은 [0, 1) 범위의 난수 -> 임의의 지점들을 여러번 검사
+// 여러 지점의 색상을 평균 냄으로써 경계면이 시각적으로 훨씬 부드러워짐
+u = (double)(i + random_double()) / (scene->canvas.width - 1);
+v = (double)(j + random_double()) / (scene->canvas.height - 1);
+```
+- Stochastic Sampling, Jittering 기법 <br>
+$$ u = \frac{i + \text{random\\_double}()}{\text{width} - 1}$$
+
+### 이론적 배경
+디지털 이미지는 본래 연속적인 신호(빛)를 격자 형태의 불연속적인 점(픽셀)으로 변환하는 sampling 과정을 거친다.
+
+#### 나이퀴스트-섀넌 정리(Nyquist-Shannon Threorem)
+이론적으로 신호를 완벽하게 복원하려면 신호가 가진 가장 높은 주파수의 최소 2배 이상의 속도로 샘플링을 해야 한다. 이 한계 주파수가 나이퀴스트 주파수.
+- Aliasing: 샘플링 주파수가 나이퀴스트 주파수보다 낮을 때, 고주파 성분이 저주파 성분으로 오인되어 나타나는 현상. 그래픽스에서는 물체의 경계선이 계단 모양으로 깨지는 자이즈(Jaggies)나 격자 무늬가 겹쳐 보이는 모아레 현상으로 나타난다.
+- 해결책: 샘플링 효율을 높이거나 샘플링 전에 고주파 성분을 제거하는 Low-pass Filtering 수행
+
+### 역사적 흐름
+#### 초기단계(1970~1980): 이론 정립
+- Area Sampling([Edwin Catmull, 1974](https://syncedreview.com/2020/04/25/turing-award-a-closer-look-into-edwin-catmulls-phd-thesis/))
+- 에일리어싱이 신호 처리 문제임을 명확하게 정의, Pre-filtering, Super-sampling 기초 마련([Franklin Crow, 1977](https://en.wikipedia.org/wiki/Franklin_C._Crow))
+
+#### 하드웨어 가속기 시대(1990~2000년대 초): SSAA와 MSAA
+- SSAA(Super Sampling AA): 화면 해상도보다 몇 배 더 높은 해상도로 렌더링한 뒤 다시 축소. 품질은 좋으나 성능 부하가 큼
+- MSAA(Multi-Sample AA): SSAA의 비효율을 개선한 방식. 픽셀 전체가 아닌 물체의 경계선 부분만 다중 샘플링
+
+#### (2010~현재)
+해상도가 4K 이상, 렌더링 이후 단계에서 처리하는 방식이 주류
