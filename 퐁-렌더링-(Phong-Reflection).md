@@ -63,4 +63,4 @@ $$I_{specular} = k_s \cdot I_L \cdot (\hat{N} \cdot \hat{H})^n$$
 - 기하학적 차폐(Geometric Shadowing): 미세한 굴곡 사이에서 빛이 가려지는 현상.
 
 #### 4. 2010~현대
-현대 그래픽스는 모든 재질을 하나의 물리 기반 프레임워크인 **PBR(Physically Based Rendering)**로 통합했습니다.
+현대 그래픽스는 모든 재질을 하나의 물리 기반 프레임워크인 PBR(Physically Based Rendering)로 통합했습니다.
