@@ -42,8 +42,8 @@ left_bottom이라는 기준점(원점, orig)
 u = (double)(i + random_double()) / (scene->canvas.width - 1);
 v = (double)(j + random_double()) / (scene->canvas.height - 1);
 ```
-- Stochastic Sampling, Jittering 기법 <br>
-$$ u = \frac{i + \text{random\\_double}()}{\text{width} - 1}$$
+- Stochastic Sampling, Jittering 기법 <br><br>
+$$u = \dfrac{i + \text{random\\_double}()}{\text{width} - 1}$$
 
 ### 이론적 배경
 디지털 이미지는 본래 연속적인 신호(빛)를 격자 형태의 불연속적인 점(픽셀)으로 변환하는 sampling 과정을 거친다.
