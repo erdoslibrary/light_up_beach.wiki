@@ -104,3 +104,4 @@ double random_double(void)
 	return (((double)(seed & 0x7FFFFFFF) / (double)0x80000000));
 }
 ```
+참고: [wiki: 선형합동생성기](https://ko.wikipedia.org/wiki/%EC%84%A0%ED%98%95_%ED%95%A9%EB%8F%99_%EC%83%9D%EC%84%B1%EA%B8%B0)
