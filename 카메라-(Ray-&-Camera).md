@@ -66,3 +66,41 @@ $$u = \dfrac{i + \text{random\\_double}()}{\text{width} - 1}$$
 해상도가 4K 이상, 렌더링 이후 단계에서 처리하는 방식이 주류
 -  FXAA / SMAA (Post-Precessing AA):렌더링이 끝난 이미지의 픽셀들을 분석해 대비가 급격한 경계선을 찾아 흐리게 처리. 이미지가 다소 뭉개진다는 단점
 - TAA(Temporal AA): 현재 널리 쓰이는 방식.현재 프레임과 이전 프레임들의 정보를 누적해 샘플링 효율 극대화. 단, 움직일 때 잔상이 남는 한계
+
+### rand()구현
+> 선형 합동 생성기(Linear congruential generator, LCG) rand() 구현
+
+- 해당 내용은 man 3 rand() 를 참조했습니다.
+```bash
+POSIX.1-2001 gives the following example of an implementation of rand() and srand(),  possibly
+useful when one needs the same sequence on two different machines.
+
+	static unsigned long next = 1;
+
+	/* RAND_MAX assumed to be 32767 */
+	int myrand(void) {
+		next = next * 1103515245 + 12345;
+		return((unsigned)(next/65536) % 32768);
+	}
+
+	void mysrand(unsigned int seed) {
+		next = seed;
+	}
+```
+- 난수가 특정 주기에 빠지지 않고 최대한 골고루 퍼지도록 설계된 숫자들입니다.
+```c 
+double random_double(void)
+{
+	static unsigned long long seed = 1;
+	static int init_flag = 0;
+	struct timeval tv;
+	if(!init_flag)
+	{
+		gettimeofday(&tv, NULL);
+		seed = tv.tv_usec;
+		init_flag = 1;
+	}
+	seed = (1103515245 * seed + 12345);
+	return (((double)(seed & 0x7FFFFFFF) / (double)0x80000000));
+}
+```
