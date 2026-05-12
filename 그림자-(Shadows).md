@@ -57,8 +57,8 @@ graph LR
 
 ---
 
-## 5. 향후 과제: 감마 보정 (Gamma Correction)
-현재 시스템은 선형(Linear) 공간에서 작업을 마칩니다. 하지만 인간의 눈은 밝기 변화에 비선형적으로 반응하므로, 최종 출력 전에 다음과 같은 보정을 추가할 수 있습니다.
+## 5. 추추추가: 감마 보정 (Gamma Correction)
+현재 시스템은 선형(Linear) 공간에서 작업을 마칩니다. 하지만 인간의 눈은 밝기 변화에 비선형적으로 반응하므로, 최종 출력 전에 감마 보정을 추가할 수 있습니다.
 
 ### 보정 공식
 1.  **표준 공식 (Gamma 2.2)**: `color = pow(color, 1/2.2)`
@@ -116,6 +116,10 @@ int get_trgb(t_color3 color)
 	color.x = color.x / (1.0 + color.x);
 	color.y = color.y / (1.0 + color.y);
 	color.z = color.z / (1.0 + color.z);
+	// 감마보정(유사)
+	color.x = sqrt(color.x);
+	color.y = sqrt(color.y);
+	color.z = sqrt(color.z);
 
 	// Clamp를 활용한 정확한 256 버킷 분할 및 안전장치. 절대로 256은 나오지 않는다가 중요한 포인트입니다.
 	r = (int)(256.0 * clamp(color.x, 0.0, 0.999));
