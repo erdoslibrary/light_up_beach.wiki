@@ -4,7 +4,7 @@
 3. [[오브젝트 (Hittable Objects)]]
 4. [[법선 (Normal & Surface)]]
 5. [[히트 레코드 (Hit Record)]]
-6. [[퐁 렌더링 (Phong Reflection)]]
+6. [[반사 렌더링 (Phong Reflection)]]
 7. [[그림자 (Shadows)]]
 8. [[카메라 업그레이드 (Look-at)]]
 9. [[변환과 회전 (Transformation)]]
