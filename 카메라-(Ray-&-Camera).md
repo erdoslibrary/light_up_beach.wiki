@@ -38,6 +38,7 @@ left_bottom이라는 기준점(원점, orig)
 단순하게 정수 좌표로만 광선을 쏘면 이미지는 계단 현상(Jaggies)이 발생한다. 하지만, 픽셀 하나를 여러 번 샘플링해서 평균을 내면 더 그럴듯한 결과를 얻을 수 있다.
 디지털 이미지는 격자 형태의 픽셀로 구성. 
 - 경계선을 부드럽게 하기 위해 작업
+<img width="320" height="160" alt="image" src="https://github.com/user-attachments/assets/340bcd74-8eb6-44fc-b566-d1bb45359fea" /> 
 
 ```c
 // random_double()은 [0, 1) 범위의 난수 -> 임의의 지점들을 여러번 검사
@@ -106,5 +107,9 @@ double random_double(void)
 	seed = (1103515245 * seed + 12345);
 	return (((double)(seed & 0x7FFFFFFF) / (double)0x80000000));
 }
+
 ```
-참고: [wiki: 선형합동생성기](https://ko.wikipedia.org/wiki/%EC%84%A0%ED%98%95_%ED%95%A9%EB%8F%99_%EC%83%9D%EC%84%B1%EA%B8%B0)
+
+
+참고: [wiki: 선형합동생성기](https://ko.wikipedia.org/wiki/%EC%84%A0%ED%98%95_%ED%95%A9%EB%8F%99_%EC%83%9D%EC%84%B1%EA%B8%B0) <br>
+[antialiasing 그림 참고: Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html#addingasphere/ray-sphereintersection)
