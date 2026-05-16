@@ -16,6 +16,9 @@ $$Output = \frac{Input}{1 + Input}$$
 *   **동작 원리**: 입력값이 아무리 커져도 결과값은 항상 `1.0`에 수렴하게 됩니다.
 *   **효과**: 강한 광원 근처에서도 색상이 하얗게 타버리는(Burn-out) 현상을 방지하고, 밝은 영역의 디테일을 유지합니다.
 
+<img width="1372" height="526" alt="image" src="https://github.com/user-attachments/assets/b5674f11-33d1-4ca5-888b-a620e4215356" />
+
+
 ---
 
 ## 3. 정밀한 픽셀 매핑 (256 버킷 방식)
