@@ -39,6 +39,11 @@ $|\vec{v}| = \sqrt{x^2 + y^2 + z^2}$
 <img width="434" height="230" alt="image" src="https://github.com/user-attachments/assets/964e59e1-9c21-4a22-938c-7108d27f0f29" />
 (출처: <a href="https://booknu.github.io/2019/08/30/OuterProduct/" target="_blank">블로그</a>)
 
+- 외적의 결과는 두 벡터와 수직인 **벡터**입니다.
+- 외적의 크기는 두 벡터를 변으로 하는 평행사변형의 넓이입니다.
+|a⃗ ×b⃗ |=|a⃗ ||b⃗ |sinθ
+
+
 ---
 # 번외 (vdivide)
 ```c
