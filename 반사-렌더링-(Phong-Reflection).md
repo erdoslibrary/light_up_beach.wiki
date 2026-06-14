@@ -47,6 +47,19 @@ $$I_{specular} = k_s \cdot I_L \cdot (\hat{N} \cdot \hat{H})^n$$
 
 </body></html>
 
+#### 프레넬 
+> 곡률(Curvature)과 부피감을 인지하게 만드는 핵심 열쇠. 정면에서 비춘 빛을 토대로는 질감에 영향을 주는 것 같지만(1에 가까울 수록 금속 반사처럼 표현됨)
+1. fresnel = 0
+<img width="797" height="603" alt="image" src="https://github.com/user-attachments/assets/05304e1c-3b3a-426e-a032-8d0d23a4e52e" />
+
+2. fresnel = 0.5
+<img width="797" height="603" alt="image" src="https://github.com/user-attachments/assets/3e64b13e-8947-4712-979d-d40420ef17a1" />
+
+
+2. fresnel = 1
+<img width="797" height="603" alt="image" src="https://github.com/user-attachments/assets/ebbc3f75-47f7-4205-afd9-8a476ccf9aa9" />
+
+
 ## (번외) Specular Reflection의 역사
 #### 1. 1970년대 중반
 - Bui Tuong Phong (1975): 퐁(Phong) 교수는 하이라이트가 '반사 벡터'와 '시선 벡터'가 일치할 때 가장 강하다는 점에 착안했습니다. 이것이 최초의 Phong Reflection Model입니다.
